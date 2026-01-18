@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django project</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="max-w-7xl mx-auto mt-8" >
+        
+        <h1 class="text-xl font-bold text-center mb-8" >This is a html code </h1>
+            <table class="min-w-full border border-gray-200">
+      <thead class="bg-gray-800 text-white">
+        <tr>
+          <th class="px-6 py-3 text-left text-sm font-semibold">ID</th>
+          <th class="px-6 py-3 text-left text-sm font-semibold">Name</th>
+          <th class="px-6 py-3 text-left text-sm font-semibold">Email</th>
+          <th class="px-6 py-3 text-left text-sm font-semibold">Phone Number</th>
+        </tr>
+      </thead>
+
+      <tbody class="divide-y divide-gray-200">
+        {% for emp in employees %}
+        <tr class="hover:bg-gray-100">
+          <td class="px-6 py-4">{{ forloop.counter }} </td>
+          <td class="px-6 py-4"><a class="cursor-pointer" href="{% url 'employees_datail' emp.id %}" >{{emp.first_name}} {{ emp.last_name }}</a></td>
+          <td class="px-6 py-4">{{emp.email_address}}</td>  
+          <td class="px-6 py-4">{{emp.phone_number}}</td>
+        </tr> 
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  <img src="{% static 'images/first.jpg' %}" width="300" class="rounded mx-auto mt-9" />
+</body>
+</html>

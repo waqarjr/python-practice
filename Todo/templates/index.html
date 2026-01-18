@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo list home</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+<body>
+    <h1 class="text-3xl font-bold my-4 text-center" >Django Todo app</h1> 
+    <div class="h-auto max-w-7xl mx-auto bg-gray-200 p-2 rounded shadow-md" >
+        <div class="grid grid-cols-2" >
+            <div>
+                <h1 class="text-xl font-bold" >MY Today Task</h1>
+                <p class="text-gray-700 " >{% now "jS F Y" %}</p>
+            </div>
+            <div>
+                <form action="{% url 'add_task' %}" method="POST" class="flex items-center justify-between" >
+                    {% csrf_token %}
+                    <!-- cross site request forgery -->
+                    <input type="text" name="task" placeholder="Enter your task here..." class="w-[400px] border-b-2 border-gray-500 outline-none
+                    rounded px-4 py-2  focus:border-blue-500 focus:bg-blue-50 transition duration-300" >
+                     <button type="submit" class="px-4 py-2 rounded bg-green-500 cursor-pointer text-white " >Submit</button>
+                </form>
+            </div>
+        </div>
+        <div class=" grid grid-cols-2 gap-2 w-full my-6 items-start"  >
+            <div class="grid grid-cols-1 " >
+                <p class="text-xl font-bold" >Tasks</p>
+                
+                {% for pend_task in todo_pending %}
+                <div class="flex items-center justify-between  my-2  rounded shadow-md py-1 bg-blue-50" >
+                    <p class="ml-2 truncate">{{ pend_task.todo}} </p>
+                    <div class="flex gap-1 justify-self-end mr-1 [&>*]:text-white ]" >
+                        <a href="{% url 'mark_as_done' pend_task.id %}" class="px-2 py-1 rounded bg-green-500 cursor-pointer" >Done</a>
+                        <a href="{% url 'delete_as_task' pend_task.id %}" class="px-2 py-1 rounded bg-red-500 cursor-pointer" >Delete</a>
+                        <a href="{% url 'edit_as_task' pend_task.id %}" class="px-2 py-1 rounded bg-blue-500 cursor-pointer" >Edit</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <div>
+                <p class="text-xl font-bold" >Complete task</p>
+                {% if todo_task %}
+                    {% for comp_task in todo_task  %}
+                    <div class="w-full h-[40px] flex items-center justify-between  border-gray-300 rounded shadow-md  bg-blue-50 my-2 flex items-center " >
+                        <p class="ml-2">{{ comp_task.todo}}</p>
+                        <a href="{% url 'pending_as_task' comp_task.id %}" class="px-2 py-1 mr-1 rounded bg-blue-500 cursor-pointer text-white" >Pending</a>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-center my-4" >No task is completed yet</p>    
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

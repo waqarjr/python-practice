@@ -48,7 +48,26 @@ while number > 0:
     print(number)
     number //= 2
 
-comment = ""
+# comment = ""
+# while comment != "quit":
+#     comment = input("Enter your commit : ").lower()
+#     print("Echo", comment)
 
-while comment != "quit":
-    print()
+count = 0
+for number in range(1, 10):
+    if number % 2 == 0:
+        count += 1
+        print(number)
+
+print(f"This loop has {count} number of even numbers")
+
+t = (1, 2, 3, 4, 5)
+a = t
+print(a)
+for tup in t:
+    print(tup)
+
+string = "waqar"
+print(string.find("w"))
+array = [1,2,3,4,5,6,7,8]
+print(array.index(4))   

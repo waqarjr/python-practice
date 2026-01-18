@@ -72,4 +72,23 @@ num = 20
 print(hun)
 print(num)
 
+# Catching Specific Errors
+try:
+    x = int("abc")
+except ValueError:
+    print("Invalid number")
+# ZeroDivisionError (10/0) , IndexError arr[5] , KeyError: print(data["age"]) , FileNotFoundError:
+# multiple exceptions 
+try:
+    x = int(input("Enter number: "))
+    print(10 / x)
+except ValueError:
+    print("Enter a valid integer")
+except ZeroDivisionError:
+    print("Zero not allowed")
+# Using else (Runs when NO error) 
+# else runs only if try succeeds
+# Using finally (Always runs)
 
+# except Exception as e:
+# just used for debugging
