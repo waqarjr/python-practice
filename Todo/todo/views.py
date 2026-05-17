@@ -1,13 +1,35 @@
 from django.shortcuts import redirect, get_object_or_404, render
 from todo.models import Todo
-from django.http import HttpResponse, Http404
+from django.http import JsonResponse, Http404
 # Create your views here.
+import json
+from django.views.decorators.csrf import csrf_exempt
 
 
 def addTask(request):
     task = request.POST['task']
     Todo.objects.create(todo=task)
     return redirect('home')
+# @csrf_exempt
+# def addTask(request):
+#     if request.method == "POST":
+#         data = json.loads(request.body)
+#         task = data.get("task")
+#         if not task:
+#             return JsonResponse(
+#                 {"error": "task field is required"},
+#                 status=400
+#             )
+
+#         todo = Todo.objects.create(todo=task)
+
+#         return JsonResponse({
+#             "id": todo.id,
+#             "task": todo.todo,
+#             "status": "Task created successfully"
+#         }, status=201)
+
+#     return JsonResponse({"error": "Only POST method allowed"}, status=405)
 
 
 def mark_as_done(request, id):
